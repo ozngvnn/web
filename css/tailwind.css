@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+
+    .container {
+        @apply px-5
+
+        xl:max-w-5xl
+    }
+
+    /* Hamburger Menu */
+    label[for="offcanvas-menu"] {}
+    label[for="offcanvas-menu"] svg:nth-child(2) {
+        @apply hidden
+    }
+    input#offcanvas-menu:checked ~ header label[for="offcanvas-menu"] svg:nth-child(1) {
+        @apply hidden
+    }
+    input#offcanvas-menu:checked ~ header label[for="offcanvas-menu"] svg:nth-child(2) {
+        @apply flex
+    }
+    input#offcanvas-menu:checked ~ #mobile-menu__wrapper > nav {
+        @apply flex
+    }
+
+    /* Post Content */
+    .post-content {}
+
+    .post-content h1,
+    .post-content h2,
+    .post-content h3,
+    .post-content img,
+    .post-content p,
+    .post-content ul,
+    .post-content table {
+        @apply mb-5
+
+        last:mb-0
+    }
+
+    .post-content h1,
+    .post-content h2,
+    .post-content h3 {
+        @apply font-bold text-black  leading-tight
+    }
+    .post-content h1 {
+        @apply text-4xl
+    }
+    .post-content h2 {
+        @apply text-3xl
+    }
+    .post-content h3 {
+        @apply text-2xl
+    }
+    .post-content img {
+        @apply flex max-w-full h-auto object-contain
+    }
+    /* .post-content ul li {} */
+    .post-content a {
+        @apply text-blue
+    }
+
+    /* .post-content table {} */
+    .post-content table, 
+    .post-content td, 
+    .post-content th {
+        @apply border border-solid border-black/10
+    }
+    .post-content td, 
+    .post-content th {
+        @apply p-2
+    }
+
+    /* Footer */
+    .footer-menu {
+        @apply grid gap-1 
+    }
+    .footer-menu li a {
+        @apply flex py-1
+
+        hover:text-blue
+    }
+
+}
